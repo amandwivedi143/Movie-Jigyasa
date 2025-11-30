@@ -1,0 +1,343 @@
+.general {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  background: linear-gradient(to bottom, var(--bg-dark), var(--bg-darker));
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.general::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1400px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.btn button {
+  padding: 0.875rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+  color: var(--text-primary);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 110px;
+  height: auto;
+  width: auto;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.btn button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+  z-index: 0;
+}
+
+.btn button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: 1;
+}
+
+.btn button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn button:hover::after {
+  left: 100%;
+}
+
+.btn button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4), 0 4px 15px rgba(0, 0, 0, 0.3);
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.btn button:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Genre-specific colors */
+.btn button:nth-child(1) {
+  /* All */
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.btn button:nth-child(1):hover {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+.btn button:nth-child(2) {
+  /* Action */
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15));
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btn button:nth-child(2):hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.3));
+  border-color: rgba(239, 68, 68, 0.6);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+}
+
+.btn button:nth-child(3) {
+  /* Adventure */
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(22, 163, 74, 0.15));
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.btn button:nth-child(3):hover {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(22, 163, 74, 0.3));
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+}
+
+.btn button:nth-child(4) {
+  /* Comedy */
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.15));
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.btn button:nth-child(4):hover {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.3));
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5);
+}
+
+.btn button:nth-child(5) {
+  /* Sci-Fi */
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.15));
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn button:nth-child(5):hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.3));
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+}
+
+.btn button:nth-child(6) {
+  /* Suspense */
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(147, 51, 234, 0.15));
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.btn button:nth-child(6):hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(147, 51, 234, 0.3));
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
+}
+
+.btn button:nth-child(7) {
+  /* Horror */
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.15), rgba(153, 27, 27, 0.15));
+  border-color: rgba(127, 29, 29, 0.3);
+}
+
+.btn button:nth-child(7):hover {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.3), rgba(153, 27, 27, 0.3));
+  border-color: rgba(127, 29, 29, 0.6);
+  box-shadow: 0 8px 25px rgba(127, 29, 29, 0.5);
+}
+
+.btn button:nth-child(8) {
+  /* Thriller */
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(219, 39, 119, 0.15));
+  border-color: rgba(236, 72, 153, 0.3);
+}
+
+.btn button:nth-child(8):hover {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(219, 39, 119, 0.3));
+  border-color: rgba(236, 72, 153, 0.6);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+}
+
+.btn button:nth-child(9) {
+  /* Mystery */
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.15), rgba(55, 65, 81, 0.15));
+  border-color: rgba(75, 85, 99, 0.3);
+}
+
+.btn button:nth-child(9):hover {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.3), rgba(55, 65, 81, 0.3));
+  border-color: rgba(75, 85, 99, 0.6);
+  box-shadow: 0 8px 25px rgba(75, 85, 99, 0.5);
+}
+
+/* Active state with enhanced styling */
+.btn button.active {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5), 0 4px 15px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px) scale(1.05);
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn button.active::before {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.btn button.active::after {
+  left: 100%;
+}
+
+/* Genre-specific active states */
+.btn button.active:nth-child(1) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn button.active:nth-child(2) {
+  background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.5);
+}
+
+.btn button.active:nth-child(3) {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.5);
+}
+
+.btn button.active:nth-child(4) {
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  box-shadow: 0 8px 30px rgba(251, 191, 36, 0.5);
+}
+
+.btn button.active:nth-child(5) {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+}
+
+.btn button.active:nth-child(6) {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  box-shadow: 0 8px 30px rgba(168, 85, 247, 0.5);
+}
+
+.btn button.active:nth-child(7) {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 8px 30px rgba(127, 29, 29, 0.5);
+}
+
+.btn button.active:nth-child(8) {
+  background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+  box-shadow: 0 8px 30px rgba(236, 72, 153, 0.5);
+}
+
+.btn button.active:nth-child(9) {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  box-shadow: 0 8px 30px rgba(75, 85, 99, 0.5);
+}
+
+/* Text styling */
+.btn button span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .general {
+    padding: 2rem 1rem;
+  }
+  
+  .btn {
+    gap: 0.75rem;
+  }
+  
+  .btn button {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.8rem;
+    min-width: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .general {
+    padding: 1.5rem 1rem;
+  }
+  
+  .btn {
+    gap: 0.6rem;
+  }
+  
+  .btn button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.75rem;
+    min-width: 75px;
+    letter-spacing: 0.2px;
+  }
+}
+
+/* Animation for button appearance */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn button {
+  animation: slideInUp 0.5s ease-out backwards;
+}
+
+.btn button:nth-child(1) { animation-delay: 0.05s; }
+.btn button:nth-child(2) { animation-delay: 0.1s; }
+.btn button:nth-child(3) { animation-delay: 0.15s; }
+.btn button:nth-child(4) { animation-delay: 0.2s; }
+.btn button:nth-child(5) { animation-delay: 0.25s; }
+.btn button:nth-child(6) { animation-delay: 0.3s; }
+.btn button:nth-child(7) { animation-delay: 0.35s; }
+.btn button:nth-child(8) { animation-delay: 0.4s; }
+.btn button:nth-child(9) { animation-delay: 0.45s; }
